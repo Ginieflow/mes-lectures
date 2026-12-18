@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes lectures</title>
+<meta name="apple-mobile-web-app-title" content="Mes lectures">
+<meta name="application-name" content="Mes lectures">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#8E6CCF">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icone-512.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#FBF8F3;color:#3B2E3A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  main{max-width:440px;margin:0 auto;padding:max(34px,env(safe-area-inset-top)) 22px 30px;text-align:center}
+  .ic{width:84px;height:84px;border-radius:20px;box-shadow:0 8px 24px rgba(142,108,207,.25)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.9rem;margin:14px 0 4px}
+  .sub{font-size:1rem;line-height:1.45;margin:0 0 18px}
+  .step{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 18px rgba(59,46,58,.08);text-align:left}
+  .n{flex:0 0 32px;height:32px;border-radius:50%;background:#8E6CCF;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .t{flex:1;font-size:1rem;line-height:1.4}
+  .t small{font-size:.8rem;color:#7D6E74}
+  .share{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:#F4EEE6;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#3B2E3A}
+  .row{background:#F2F2F4;border-radius:10px;padding:8px 10px;font-size:.8rem;display:inline-flex;gap:8px;align-items:center;white-space:nowrap;color:#111;margin-top:10px}
+  .plus{width:20px;height:20px;border:1.6px solid #111;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+  .add{flex:0 0 auto;color:#0A7AFF;font-weight:700;font-size:.95rem;background:#F2F2F4;border-radius:10px;padding:8px 12px}
+  .and .add{color:#1a73e8}
+  .note{font-size:.8125rem;color:#7D6E74;margin-top:16px;line-height:1.45}
+  textarea{width:100%;min-height:92px;border:1px solid #E3D9E0;border-radius:14px;padding:12px;font-size:1rem;font-family:inherit;color:#3B2E3A}
+  .err{color:#A33B32;font-size:.9375rem;margin-top:10px;min-height:1.2em}
+  .btn{display:block;width:100%;border:0;border-radius:999px;background:#8E6CCF;color:#fff;font-size:1rem;font-weight:700;padding:15px;margin-top:18px;text-decoration:none;text-align:center;cursor:pointer}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="ic" src="icone-180.png" alt="">
+  <h1>Mes lectures</h1>
+
+  <!-- Vue 1 : lien pas encore renseigné -->
+  <section id="vLien" hidden>
+    <p>Collez ci-dessous votre lien personnel<br>(celui de « Mon lien » dans votre Google Sheets).</p>
+    <textarea id="champ" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="err" id="err"></div>
+    <button class="btn" id="valider">Valider mon lien</button>
+    <p class="small">Votre lien reste sur votre téléphone : il n'est envoyé nulle part.</p>
+  </section>
+
+  <!-- Vue 2 : lien prêt, ajout à l'écran d'accueil -->
+  <section id="vAjout" hidden>
+    <p class="sub">Installez Mes lectures sur cet appareil en quelques gestes.</p>
+    <div id="ios">
+      <div class="step"><div class="n">1</div><div class="t">Touchez le bouton <b>Partager</b> de votre navigateur</div><div class="share"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B2E3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Choisissez <b>« Sur l'écran d'accueil »</b> <small>(faites défiler si besoin)</small><br><span class="row"><span class="plus">+</span>Sur l'écran d'accueil</span></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Touchez <b>Ajouter</b> : l'icône apparaît sur votre écran</div><span class="add">Ajouter</span></div>
+    </div>
+    <div id="sam" class="and" hidden>
+      <div class="step"><div class="n">1</div><div class="t">Touchez la petite <b>flèche ⬇</b> à côté de la barre d'adresse</div><div class="share"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B2E3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Choisissez <b>« Ajouter ce site web à l'écran Applis »</b>, puis <b>Installer</b></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Si « Analyse d'appli recommandée » s'affiche, touchez <b>« Analyser l'appli »</b> : c'est une vérification normale de Google</div></div>
+      <div class="step"><div class="n">4</div><div class="t">Ouvrez la liste de vos applis (glissez vers le haut), faites un <b>appui long</b> sur <b>Mes lectures</b> › <b>« Ajouter à Accueil »</b></div></div>
+    </div>
+    <div id="and" class="and" hidden>
+      <div class="step"><div class="n">1</div><div class="t">Touchez le menu <b>⋮</b> en haut à droite de Chrome</div><div class="share">⋮</div></div>
+      <div class="step"><div class="n">2</div><div class="t">Choisissez <b>« Installer et créer un raccourci »</b> <small>(ou « Ajouter à l'écran d'accueil »)</small></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Touchez <b>Installer</b>, puis encore <b>Installer</b> : l'icône apparaît sur votre écran</div><span class="add">Installer</span></div>
+      <div class="step"><div class="n">4</div><div class="t">Si « Analyse d'appli recommandée » s'affiche, touchez <b>« Analyser l'appli »</b> : c'est une vérification normale de Google</div></div>
+    </div>
+    <p class="note">Ensuite, ouvrez toujours vos lectures depuis l'icône <b>Mes lectures</b>.<br><span id="perso">Ce lien est personnel : ne le partagez pas.</span></p>
+  </section>
+
+  <!-- Vue 3 : ouverture depuis l'icône -->
+  <section id="vOuvre" hidden>
+    <p>Ouverture de vos lectures…</p>
+    <a class="btn" id="ouvrir2" href="#">Ouvrir mes lectures</a>
+  </section>
+</main>
+<script>
+(function () {
+  var OK = /^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+|macros)\/s\/[A-Za-z0-9_-]+\/exec(\?cle=[A-Za-z0-9]+)?$/;
+  function $(id) { return document.getElementById(id); }
+  function show(id) { ['vLien', 'vAjout', 'vOuvre'].forEach(function (v) { $(v).hidden = (v !== id); }); }
+
+  // Le lien est rangé après le « # » de l'adresse : cette partie n'est jamais envoyée au serveur.
+  function lireLien() {
+    var h = location.hash.replace(/^#/, '');
+    var m = h.match(/(?:^|&)u=([^&]+)/);
+    if (!m) return '';
+    try { var u = decodeURIComponent(m[1]); return OK.test(u) ? u : ''; } catch (e) { return ''; }
+  }
+  function nettoyer(txt) {
+    var t = String(txt || '').trim();
+    var mu = t.match(/[#&]u=([^&\s]+)/);
+    if (mu) { try { t = decodeURIComponent(mu[1]); } catch (e) {} }
+    var m = t.match(/https:\/\/script\.google\.com\/[^\s"'<>]+/);
+    if (!m) return '';
+    var u = m[0].replace(/[.,;)]+$/, '');
+    var base = u.split(/[?#]/)[0];
+    var cle = (u.match(/[?&]cle=([A-Za-z0-9]+)/) || [])[1];
+    u = base + (cle ? '?cle=' + cle : '');
+    return OK.test(u) ? u : '';
+  }
+
+  var standalone = window.navigator.standalone === true || /[?&]app=1/.test(location.search) ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var lien = lireLien();
+  // Android (Chrome, Samsung Internet) : l'appli installée repart de « ?app=1 » sans le « # ».
+  // Le lien est donc aussi gardé sur l'appareil (même mémoire que le navigateur sur Android).
+  try {
+    if (lien) localStorage.setItem('ml-lien', lien);
+    else lien = localStorage.getItem('ml-lien') || '';
+    if (lien && !OK.test(lien)) lien = '';
+  } catch (e) {}
+  // Le manifeste (icône + « Installer ») n'est ajouté que hors iPhone/iPad : sur iPhone, il ferait perdre le lien.
+  if (/Android/i.test(navigator.userAgent || '') && 'serviceWorker' in navigator) {
+    try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
+  }
+
+  if (!lien) {
+    show('vLien');
+    $('valider').onclick = function () {
+      var u = nettoyer($('champ').value);
+      if (!u) { $('err').textContent = "Ce lien ne semble pas être celui de vos lectures. Copiez-le depuis « Mon lien »."; return; }
+      location.replace(location.pathname + '#u=' + encodeURIComponent(u));
+      location.reload();
+    };
+    return;
+  }
+
+  if (standalone) {
+    show('vOuvre');
+    $('ouvrir2').href = lien;
+    location.replace(lien);
+    return;
+  }
+
+  show('vAjout');
+  var samsung = /SamsungBrowser/i.test(ua);
+  $('ios').hidden = android;
+  $('and').hidden = !android || samsung;
+  $('sam').hidden = !samsung;
+  var perso = /\?cle=/.test(lien);
+  $('perso').hidden = false;
+})();
+</script>
+</body>
+</html>
