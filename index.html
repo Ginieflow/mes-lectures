@@ -44,8 +44,8 @@
 
   <!-- Vue 1 : lien pas encore renseigné -->
   <section id="vLien" hidden>
-    <p>Collez ci-dessous votre lien personnel<br>(celui de « Mon lien » dans votre Google Sheets).</p>
-    <textarea id="champ" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <p>Collez ci-dessous votre <b>lien personnel (ordinateur)</b>.<br>Dans votre Google Sheets : menu 📚 Mes lectures › Mon lien.<br>Il se termine par <b>/exec?cle=…</b></p>
+    <textarea id="champ" placeholder="https://script.google.com/macros/s/…/exec?cle=…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
     <div class="err" id="err"></div>
     <button class="btn" id="valider">Valider mon lien</button>
     <p class="small">Votre lien reste sur votre téléphone : il n'est envoyé nulle part.</p>
@@ -128,6 +128,9 @@
     $('valider').onclick = function () {
       var u = nettoyer($('champ').value);
       if (!u) { $('err').textContent = "Ce lien ne semble pas être celui de vos lectures. Copiez-le depuis « Mon lien »."; return; }
+      // Gardé sur l'appareil : l'appli de l'écran d'accueil de l'iPhone perd le « # » au rechargement.
+      try { localStorage.setItem('ml-lien', u); } catch (e) {}
+      if (standalone) { location.replace(u); return; }
       location.replace(location.pathname + '#u=' + encodeURIComponent(u));
       location.reload();
     };
