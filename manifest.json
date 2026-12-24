@@ -2,7 +2,7 @@
   "name": "Mes lectures",
   "short_name": "Mes lectures",
   "id": "./",
-  "start_url": "./index.html?app=1",
+  "start_url": "./android.html?app=1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FBF8F3",

@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icone-512.png">
-<link rel="manifest" href="manifest.json">
+<script>if (/Android/i.test(navigator.userAgent)) location.replace('android.html' + location.search + location.hash);</script>
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;background:#FBF8F3;color:#3B2E3A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -118,11 +118,6 @@
     else lien = localStorage.getItem('ml-lien') || '';
     if (lien && !OK.test(lien)) lien = '';
   } catch (e) {}
-  // Le manifeste (icône + « Installer ») n'est ajouté que hors iPhone/iPad : sur iPhone, il ferait perdre le lien.
-  if (/Android/i.test(navigator.userAgent || '') && 'serviceWorker' in navigator) {
-    try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
-  }
-
   if (!lien) {
     show('vLien');
     $('valider').onclick = function () {
