@@ -1,7 +1,7 @@
 {
- "version": "1.2.1-ml",
+ "version": "1.3-ml",
  "noyau": 1,
- "paquet": "paquet-1.2.1.json",
- "date": "2026-12-18",
- "sig": "FrvWdXC5wBusvF2QJjV3bGovpVGCssdvpEcnE8MLhRWoS8GE2KdyjAH3tITOWhjy4v7JT6E63DBozGhTaTnjL76LLMm3dveHYt8LXo8t/hTB/1reZuh+tlyKFXn2KGPuq4TqPFbWD2wt9QpAPfqh/XLz10ph9MjePA+aei1EAfC0rXw/cPpADhKVts+M4fo55x2d30Lg3NDHY56Zt+nvbwsl5qlJa63etLuMyppb0HaAPugCBAabxa/DSMLNnHHkw7ysYxDA1xCl/CuQ3vBksm4Rmwe0XzvYY5zTJGKboJq2y2LVm9fzZZ+MTb0plKvaYeguRs36FONuhUfGCFCPiw=="
+ "paquet": "paquet-1.3.json",
+ "date": "2026-12-24",
+ "sig": "nV0jPaKZkqtd8ptRRQFyI3ae/znrTLiThMBU/YDKnRXeN7gAxaKSFkWgjyVg1yZPaOv556M06GGFmboAcWa3Ah5q9lr1ncaGxQZ5gcUKR4ByLQncy+V1NWUNLTqa/jkqLOyXSwMufHoTpqQwpuKj6pxUjWZ9N/69WqYg1laHw3noJMPfCF8vp/XH3V1o/V2RODf6KC5UH5w5uHI3MGCIMxBRGga/xhfTcbzDGc22ER6CwCG0T44l6DocaCSMszWt8/LJD19G4IdUuIP2d86y3pFkbZQFM3zujGL+nGDPV31eQVNYwVEiqzHd5Cc8fodM8nmQakh8JhJFE0fMRg/U7A=="
 }
